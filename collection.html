@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Гача-Тактика — коллекция</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Cormorant+SC:wght@600;700&family=Philosopher:wght@400;700&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/collection-zv6GB7N4.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/profile-m2BCWysY.js">
+  <link rel="stylesheet" crossorigin href="./assets/profile-wGPmyM3O.css">
+  <link rel="stylesheet" crossorigin href="./assets/collection-DjavT0QP.css">
+</head>
+<body>
+  <div class="col-page">
+    <div class="col-top">
+      <h1>Коллекция карт</h1>
+      <div><a href="index.html">← В игру</a> &nbsp; <a href="project.html" target="_blank">📜 О проекте</a></div>
+    </div>
+
+    <div class="wallet">
+      <div class="w-item" title="Кристаллы — на них открываются колоды">💎 <b id="w-crystals"></b></div>
+      <div class="w-item" title="Золото — на улучшение карт">🪙 <b id="w-gold"></b></div>
+      <div class="w-item" title="Открыто карт">📖 <b id="w-owned"></b></div>
+      <button id="btn-pack" class="primary">🂠 Открыть колоду · 100 💎</button>
+      <button id="btn-odds">Шансы</button>
+      <span class="muted" id="w-pity"></span>
+    </div>
+    <div class="test-row">
+      <span class="muted">Для теста:</span>
+      <button id="btn-test-crystals">+1000 💎</button>
+      <button id="btn-test-gold">+1000 🪙</button>
+      <button id="btn-reset">Сбросить коллекцию</button>
+    </div>
+
+    <p class="col-note">Карты с замком ещё не открыты — они выпадают из колод. Повторные карты становятся копиями:
+      копии и золото поднимают уровень карты, а прокачанная карта сильнее в бою. Наведи мышку на карту — она наклоняется.</p>
+    <div class="col-filters" id="filters"></div>
+    <div id="sections"></div>
+  </div>
+
+  <div id="pack-ov" hidden>
+    <div class="pack-box">
+      <div id="pack-title" class="pack-title"></div>
+      <div id="pack-stage"></div>
+      <button id="pack-done" class="primary" hidden>Забрать</button>
+    </div>
+  </div>
+  <div id="odds-ov" hidden>
+    <div class="dialog"><h2>Шансы выпадения</h2><div id="odds-body"></div><button id="odds-close" class="primary">Понятно</button></div>
+  </div>
+  <div id="toast"></div>
+</body>
+</html>

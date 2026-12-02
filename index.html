@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Гача-Тактика — раунды</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Cormorant+SC:wght@600;700&family=Philosopher:wght@400;700&display=swap" rel="stylesheet" />
+  <script type="module" crossorigin src="./assets/main-CkPvV5VV.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/profile-m2BCWysY.js">
+  <link rel="stylesheet" crossorigin href="./assets/profile-wGPmyM3O.css">
+</head>
+<body class="table-page">
+  <!-- Стол 1920×1080, масштабируется под окно -->
+  <div id="stage">
+    <!-- Поверхность стола: две половинки, у каждого игрока свой скин. Половина врага — зеркальное отражение. -->
+    <div id="table">
+      <div class="half enemy" id="half-1"></div>
+      <div class="half me" id="half-0"></div>
+    </div>
+
+    <div class="topbar">
+      <button id="btn-menu">☰ Меню</button>
+      <a class="col-link" href="collection.html" target="_blank">📖 Коллекция</a>
+      <a class="col-link" href="project.html" target="_blank">📜 О проекте</a>
+      <div id="round-label">Раунд 1</div>
+      <button id="btn-speed">×1</button>
+    </div>
+
+    <div id="field">
+      <div class="side enemy">
+        <div class="row" data-side="1" data-row="back"></div>
+        <div class="row" data-side="1" data-row="front"></div>
+        <div class="row temp" data-side="1" data-row="temp"></div>
+      </div>
+      <div id="midline"><div class="divider"></div><span id="status"></span></div>
+      <div class="side me">
+        <div class="row temp" data-side="0" data-row="temp"></div>
+        <div class="row" data-side="0" data-row="front"></div>
+        <div class="row" data-side="0" data-row="back"></div>
+      </div>
+    </div>
+    <div id="announce"></div>
+
+    <!-- Враг: колода рубашкой вверх слева вверху, герой справа вверху -->
+    <div id="deck-enemy"><div class="fan" id="enemy-fan"></div><div class="deck-count" id="enemy-count"></div></div>
+    <div class="hero enemy">
+      <div class="avatar">🤖<div class="bubble-spot" id="bubble-1"></div></div>
+      <div class="hname">Бот</div>
+      <div class="hp"><div class="fill" id="hp-1"></div><span id="hp-1-text"></span></div>
+      <div class="hero-tools">
+        <span class="energy" id="energy-1"></span>
+        <button class="mute" id="btn-mute" title="Скрыть эмоции противника">🔇</button>
+      </div>
+      <div class="syns" id="syn-1"></div>
+    </div>
+
+    <!-- Ты: герой слева внизу, колода веером справа внизу -->
+    <div class="hero me">
+      <div class="syns" id="syn-0"></div>
+      <div class="avatar">🧙<div class="bubble-spot" id="bubble-0"></div></div>
+      <div class="hname">Ты</div>
+      <div class="hp"><div class="fill" id="hp-0"></div><span id="hp-0-text"></span></div>
+      <div class="hero-tools">
+        <button class="ability" title="Способность героя — скоро" disabled>✨</button>
+        <span class="energy" id="energy-0"></span>
+        <div class="emo-wrap" id="emo-wrap"><button class="emo-btn" id="btn-emo" title="Эмоции">😊</button><div class="emo-menu" id="emo-menu"></div></div>
+      </div>
+    </div>
+    <div id="info"></div>
+
+    <div id="deck-me">
+      <div id="hand"></div>
+      <div class="actions">
+        <button id="btn-fight" class="primary">⚔ В бой!</button>
+        <div class="actions-row">
+          <button id="btn-refresh">🔄 Обновить руку (1⚡)</button>
+          <button id="btn-sell" hidden></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="fx"></div>
+  <div id="preview" hidden></div>
+
+  <div id="overlay" hidden>
+    <div class="dialog">
+      <h2 id="ov-title"></h2>
+      <div id="ov-text"></div>
+      <div class="dialog-buttons" id="ov-buttons"></div>
+    </div>
+  </div>
+
+</body>
+</html>
