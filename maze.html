@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Cormorant+SC:wght@600;700&family=Philosopher:wght@400;700&display=swap" rel="stylesheet" />
+  <style>html{background:#0b0a0f}</style>
+  <title>Гача-Тактика — лабиринт</title>
+  <script type="module" crossorigin src="./assets/maze-CpPSilco.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-P3Pd_6ND.js">
+  <link rel="modulepreload" crossorigin href="./assets/common-BMokQSGb.js">
+  <link rel="modulepreload" crossorigin href="./assets/towerfloors-BygIfDLe.js">
+  <link rel="stylesheet" crossorigin href="./assets/common-Dsrpwcq4.css">
+  <link rel="stylesheet" crossorigin href="./assets/maze-yueNb_Zt.css">
+  <link rel="stylesheet" crossorigin href="./assets/screens-BdcchHUH.css">
+</head>
+<body class="scr scr-maze">
+  <div class="mz-page">
+    <div class="panel mz-about">
+      <div class="ph"><h2>🌀 Лабиринт</h2></div>
+      <div class="fc-body">
+        <p>Бесконечные комнаты под замком. Чем дальше от входа — тем сильнее враги и богаче находки.</p>
+        <p>За каждой дверью неизвестность: бой, сокровище, золото, алмазы, ресурсы или привал.</p>
+        <p><b>Раны героя не заживают.</b> Заход длится, пока у героя есть здоровье. Чуть подлечиться можно только на привале.</p>
+        <p>В бой можно брать кого угодно — ограничений на отряд нет. Пройденную комнату второй раз не пройти, но вернуться через неё можно.</p>
+        <p class="muted">Всё найденное сразу уходит в казну — даже если заход кончится поражением.</p>
+      </div>
+    </div>
+    <div class="mz-room" id="mz-room"></div>
+    <div class="mz-side">
+      <div class="panel" id="mz-run"></div>
+      <div class="panel" id="mz-map"></div>
+    </div>
+  </div>
+</body>
+</html>
