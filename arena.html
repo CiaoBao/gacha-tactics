@@ -7,11 +7,13 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Cormorant+SC:wght@600;700&family=Philosopher:wght@400;700&display=swap" rel="stylesheet" />
   <style>html{background:#0b0a0f}</style>
   <title>Гача-Тактика — арена</title>
-  <script type="module" crossorigin src="./assets/arena-Bf3pbVnV.js"></script>
+  <script type="module" crossorigin src="./assets/arena-CcNNuYPD.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-P3Pd_6ND.js">
-  <link rel="modulepreload" crossorigin href="./assets/common-7qSX37ZK.js">
-  <link rel="stylesheet" crossorigin href="./assets/common-CtnxqoBE.css">
-  <link rel="stylesheet" crossorigin href="./assets/screens-CKUFxhUD.css">
+  <link rel="modulepreload" crossorigin href="./assets/common-D897EeqV.js">
+  <link rel="modulepreload" crossorigin href="./assets/shops-BfVYoT3y.js">
+  <link rel="modulepreload" crossorigin href="./assets/duel-BrJTqDtj.js">
+  <link rel="stylesheet" crossorigin href="./assets/common-Cbqk3yLg.css">
+  <link rel="stylesheet" crossorigin href="./assets/screens-DcYopYDO.css">
 </head>
 <body class="scr scr-arena">
   <div class="ar-page">
@@ -24,12 +26,14 @@
       <div class="panel ar-leagues"><div class="ph"><h2>Лиги</h2><span class="muted">награда сезона</span></div><div id="ar-leagues"></div></div>
       <div class="ar-center">
         <div class="ar-lock" id="ar-lock" hidden></div>
+        <div class="wb-banner" id="ar-boss"></div>
         <div class="ar-opp-head"><h2>Соперники</h2><span class="muted" id="ar-tries"></span><button id="ar-refresh">↻ Других</button></div>
         <div class="ar-opps" id="ar-opps"></div>
         <div class="panel ar-def"><div class="ph"><h2>🛡️ Твоя защита</h2><span class="muted">так тебя видят другие</span></div><div class="ar-team" id="ar-def"></div></div>
       </div>
       <div class="ar-right">
         <div class="panel"><div class="ph"><h2>🏆 Лучшие</h2><span class="muted">этот сезон</span></div><div id="ar-top"></div></div>
+        <div class="panel"><div class="ph"><h2>🤝 Друзья</h2><span class="muted">бой без рейтинга</span></div><div id="ar-friends" class="ar-friends"></div></div>
         <div class="panel"><div class="ph"><h2>📯 Вести</h2></div><div id="ar-log" class="ar-log"></div></div>
       </div>
     </div>
