@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Cormorant+SC:wght@600;700&family=Philosopher:wght@400;700&display=swap" rel="stylesheet" />
+  <style>html{background:#0b0a0f}</style>
+  <title>Гача-Тактика — таверна</title>
+  <script type="module" crossorigin src="./assets/tavern-MM49NPwd.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-P3Pd_6ND.js">
+  <link rel="modulepreload" crossorigin href="./assets/common-BLFNmOrX.js">
+  <link rel="stylesheet" crossorigin href="./assets/common-CKOxebi_.css">
+  <link rel="stylesheet" crossorigin href="./assets/screens-CKUFxhUD.css">
+</head>
+<body class="scr scr-tavern">
+  <canvas id="tv-bg"></canvas>
+  <div class="tv-page">
+    <div class="tv-left">
+      <div class="panel tv-keeper">
+        <div class="kp-top"><img src="art/domovoy_char.png" alt=""><div><h3>Трактирщик Фрол</h3><span class="muted">«Заходи, гость дорогой! Садись, грейся.»</span></div></div>
+        <button id="keeper-toggle" class="kp-toggle" title="Загадки трактирщика и болтовня завсегдатаев"></button>
+        <div id="quiz" class="tv-quiz"></div>
+      </div>
+      <div class="panel tv-quests"><div class="ph"><h2>📜 Задания трактирщика</h2></div><div id="quests"></div>
+        <p class="muted" style="padding:0 14px 10px">Можно взять до трёх. Новые — каждый день.</p></div>
+    </div>
+    <div class="panel tv-chat">
+      <div class="tv-sign">Таверна «Пьяный Леший»<span id="net" class="net" title="Подключаюсь…"></span></div>
+      <div class="tv-tabs" id="tabs"></div>
+      <div class="tv-msgs" id="msgs"></div>
+      <form class="tv-say" id="say-form"><input id="say" maxlength="500" placeholder="Скажи что-нибудь гостям…" autocomplete="off"><button class="main">Сказать</button></form>
+    </div>
+    <div class="tv-right">
+      <div class="panel tv-me"><div id="me-bar" class="me-bar"></div>
+        <div class="me-btns"><button id="ava-toggle" title="Показывать ли гостям твою аватарку">🖼️ Аватарка</button><button id="rename">✏️ Имя</button></div></div>
+      <div class="panel tv-people"><div class="ph"><h2>В таверне <span id="people-n">0</span></h2></div><div id="people"></div></div>
+      <div class="panel tv-friends"><div class="ph"><h2>🤝 Друзья</h2></div><div id="friends"></div></div>
+    </div>
+  </div>
+  <div class="tv-card" id="card" hidden></div>
+</body>
+</html>

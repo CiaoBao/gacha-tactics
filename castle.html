@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Cormorant+SC:wght@600;700&family=Philosopher:wght@400;700&display=swap" rel="stylesheet" />
+  <style>html{background:#0b0a0f}</style>
+  <title>Гача-Тактика — замок</title>
+  <script type="module" crossorigin src="./assets/castle-DF5Xn35y.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-P3Pd_6ND.js">
+  <link rel="modulepreload" crossorigin href="./assets/common-BLFNmOrX.js">
+  <link rel="modulepreload" crossorigin href="./assets/mapedit-DbWXoXFX.js">
+  <link rel="stylesheet" crossorigin href="./assets/common-CKOxebi_.css">
+  <link rel="stylesheet" crossorigin href="./assets/screens-CKUFxhUD.css">
+</head>
+<body class="scr scr-castle">
+  <div class="cs-view">
+    <div class="cs-stage" id="cs-stage">
+      <canvas id="castle" width="1600" height="900"></canvas>
+      <canvas id="castle-anim" width="1600" height="900"></canvas>
+      <div class="map-ui" id="castle-ui"></div>
+    </div>
+    <div class="cs-hud"><span id="builders"></span><button id="cs-council" class="primary">🏛️ Совет замка</button>
+      <button id="cs-day" class="dev-only">⏩ Новый день (тест)</button><button id="cs-reset" class="dev-only">Сброс</button></div>
+  </div>
+  <div class="cs-pop panel" id="bld-pop" hidden></div>
+  <div class="council-back" id="council" hidden></div>
+</body>
+</html>

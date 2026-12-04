@@ -6,16 +6,20 @@
   <title>Гача-Тактика — коллекция</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Cormorant+SC:wght@600;700&family=Philosopher:wght@400;700&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/collection-BeNBdQxp.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/profile-B71Rb0Ex.js">
-  <link rel="stylesheet" crossorigin href="./assets/profile-DVCAB_qW.css">
-  <link rel="stylesheet" crossorigin href="./assets/collection-ChMKX_7g.css">
+  <style>html{background:#0b0a0f}</style>
+  <script type="module" crossorigin src="./assets/collection-yy2rog1h.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-P3Pd_6ND.js">
+  <link rel="modulepreload" crossorigin href="./assets/common-BLFNmOrX.js">
+  <link rel="modulepreload" crossorigin href="./assets/cardview-A9Wmj5hA.js">
+  <link rel="stylesheet" crossorigin href="./assets/common-CKOxebi_.css">
+  <link rel="stylesheet" crossorigin href="./assets/cardview-DIxrhbCr.css">
+  <link rel="stylesheet" crossorigin href="./assets/collection-C5zo61rz.css">
 </head>
 <body>
   <div class="col-page">
     <div class="col-top">
       <h1>Коллекция карт</h1>
-      <div><a href="index.html">← В игру</a> &nbsp; <a href="project.html" target="_blank">📜 О проекте</a></div>
+      <div><a href="project.html" target="_blank">📜 О проекте</a></div>
     </div>
 
     <div class="wallet">
@@ -24,9 +28,12 @@
       <div class="w-item" title="Открыто карт">📖 <b id="w-owned"></b></div>
       <button id="btn-pack" class="primary">🂠 Открыть колоду · 100 💎</button>
       <button id="btn-odds">Шансы</button>
+      <button id="btn-gloss" title="Что значат слова на картах">📖 Умения</button>
+      <button id="btn-squad" title="Какие карты идут с тобой в бой">⚔️ Мой отряд</button>
       <span class="muted" id="w-pity"></span>
     </div>
-    <div class="test-row">
+    <div class="col-filters" id="banners" title="Колода королевства: 7 карт из 10 — существа этого королевства"></div>
+    <div class="test-row dev-only">
       <span class="muted">Для теста:</span>
       <button id="btn-test-crystals">+1000 💎</button>
       <button id="btn-test-gold">+1000 🪙</button>
@@ -47,7 +54,26 @@
     </div>
   </div>
   <div id="odds-ov" hidden>
-    <div class="dialog"><h2>Шансы выпадения</h2><div id="odds-body"></div><button id="odds-close" class="primary">Понятно</button></div>
+    <div class="dialog"><h2 id="odds-title">Шансы выпадения</h2><div id="odds-body"></div><button id="odds-close" class="primary">Понятно</button></div>
+  </div>
+  <div id="squad-ov" hidden>
+    <div class="squad-box">
+      <div class="squad-head">
+        <h2>⚔️ Мой отряд <span id="squad-count"></span></h2>
+        <div class="squad-btns">
+          <button id="squad-auto" title="Собрать отряд вокруг королевства, которого у тебя больше всего">✨ Подобрать</button>
+          <button id="squad-clear">Очистить</button>
+          <button id="squad-all" title="Не собирать отряд: в бой идут все открытые карты">Играть всеми</button>
+          <button id="squad-done" class="primary">Готово</button>
+        </div>
+      </div>
+      <div class="col-filters" id="squad-slots"></div>
+      <p class="muted squad-note">Отряд — это карты, которые приходят тебе в руку в бою. Чем больше в нём существ одного королевства или рода, тем чаще складываются синергии. Нажми на карту, чтобы взять её или убрать.</p>
+      <div id="squad-warn"></div>
+      <div id="squad-syn"></div>
+      <div class="col-filters" id="squad-filters"></div>
+      <div id="squad-grid"></div>
+    </div>
   </div>
   <div id="toast"></div>
 </body>

@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Cormorant+SC:wght@600;700&family=Philosopher:wght@400;700&display=swap" rel="stylesheet" />
+  <style>html{background:#0b0a0f}</style>
+  <title>Гача-Тактика — башня испытаний</title>
+  <script type="module" crossorigin src="./assets/tower-C0pX0FCp.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-P3Pd_6ND.js">
+  <link rel="modulepreload" crossorigin href="./assets/common-BLFNmOrX.js">
+  <link rel="stylesheet" crossorigin href="./assets/common-CKOxebi_.css">
+  <link rel="stylesheet" crossorigin href="./assets/screens-CKUFxhUD.css">
+</head>
+<body class="scr scr-tower">
+  <div class="tw-page">
+    <div class="panel tw-about">
+      <div class="ph"><h2>🗼 Башня испытаний</h2></div>
+      <div class="fc-body">
+        <p>Тридцать этажей вверх. На каждом — свои враги и <b>свои правила</b>: что-то запрещено, что-то проклято, а иногда башня помогает.</p>
+        <p>Каждый пятый этаж охраняет босс. За этажи 5, 10, 15… — сундуки с наградой.</p>
+        <h4>Виды правил</h4>
+        <div class="rule r-ban"><span class="ic">🚫</span><div><b>Запрет</b><br>что нельзя брать в отряд</div></div>
+        <div class="rule r-curse"><span class="ic">☠️</span><div><b>Проклятие</b><br>бой сложнее обычного</div></div>
+        <div class="rule r-bless"><span class="ic">✨</span><div><b>Благословение</b><br>поблажка от башни</div></div>
+        <p class="muted">Правила дальних этажей скрыты, пока не поднимешься ближе. Боссы видны всегда.</p>
+        <p class="muted">Позже: башня обновляется раз в неделю, рейтинг «кто выше».</p>
+        <button id="tw-reset" class="dev-only" style="font-size:12px">Начать башню заново</button>
+      </div>
+    </div>
+    <div class="tw-scroll"><div class="tw-sky"><div class="tw-clouds"><i></i><i></i><i></i><i></i></div><div class="tower" id="tower"></div></div></div>
+    <div class="tw-side">
+      <div class="panel" id="floor-card"></div>
+      <div class="panel" id="chests"></div>
+    </div>
+  </div>
+</body>
+</html>

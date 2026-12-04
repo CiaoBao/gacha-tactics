@@ -6,9 +6,14 @@
   <title>Гача-Тактика — раунды</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Cormorant+SC:wght@600;700&family=Philosopher:wght@400;700&display=swap" rel="stylesheet" />
-  <script type="module" crossorigin src="./assets/main-DZCdy1PP.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/profile-B71Rb0Ex.js">
-  <link rel="stylesheet" crossorigin href="./assets/profile-DVCAB_qW.css">
+  <style>html{background:#0b0a0f}</style>
+  <script type="module" crossorigin src="./assets/main-CEnizcWN.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-P3Pd_6ND.js">
+  <link rel="modulepreload" crossorigin href="./assets/common-BLFNmOrX.js">
+  <link rel="modulepreload" crossorigin href="./assets/cardview-A9Wmj5hA.js">
+  <link rel="modulepreload" crossorigin href="./assets/skinutil-Kh60Lf5l.js">
+  <link rel="stylesheet" crossorigin href="./assets/common-CKOxebi_.css">
+  <link rel="stylesheet" crossorigin href="./assets/cardview-DIxrhbCr.css">
 </head>
 <body class="table-page">
   <!-- Стол 1920×1080, масштабируется под окно -->
@@ -21,8 +26,9 @@
 
     <div class="topbar">
       <button id="btn-menu">☰ Меню</button>
-      <a class="col-link" href="collection.html" target="_blank">📖 Коллекция</a>
       <a class="col-link" href="project.html" target="_blank">📜 О проекте</a>
+      <button id="btn-conditions" hidden>📜 Условия боя</button>
+      <div id="mods-chips"></div>
       <div id="round-label">Раунд 1</div>
       <button id="btn-speed">×1</button>
     </div>
@@ -58,11 +64,13 @@
     <!-- Ты: герой слева внизу, колода веером справа внизу -->
     <div class="hero me">
       <div class="syns" id="syn-0"></div>
-      <div class="avatar">🧙<div class="bubble-spot" id="bubble-0"></div></div>
+      <div class="avatar" data-avatar><div class="bubble-spot" id="bubble-0"></div></div>
       <div class="hname">Ты</div>
       <div class="hp"><div class="fill" id="hp-0"></div><span id="hp-0-text"></span></div>
       <div class="hero-tools">
-        <button class="ability" title="Способность героя — скоро" disabled>✨</button>
+        <button class="ability" id="btn-ability" disabled>✨</button>
+        <button class="ability potion" id="btn-pot-potion" hidden>🧪</button>
+        <button class="ability potion" id="btn-pot-potion_dead" hidden>⚗️</button>
         <span class="energy" id="energy-0"></span>
         <div class="emo-wrap" id="emo-wrap"><button class="emo-btn" id="btn-emo" title="Эмоции">😊</button><div class="emo-menu" id="emo-menu"></div></div>
       </div>

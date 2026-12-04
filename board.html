@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Cormorant+SC:wght@600;700&family=Philosopher:wght@400;700&family=Caveat:wght@500;700&display=swap" rel="stylesheet" />
+  <style>html{background:#0b0a0f}</style>
+  <title>Гача-Тактика — доска заданий</title>
+  <script type="module" crossorigin src="./assets/board-CoZlpkHl.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-P3Pd_6ND.js">
+  <link rel="modulepreload" crossorigin href="./assets/common-BLFNmOrX.js">
+  <link rel="stylesheet" crossorigin href="./assets/common-CKOxebi_.css">
+  <link rel="stylesheet" crossorigin href="./assets/screens-CKUFxhUD.css">
+</head>
+<body class="scr scr-board">
+  <canvas id="bd-bg"></canvas>
+  <div class="bd-page">
+    <div class="panel bd-left">
+      <div class="ph"><h2>🎁 Сундуки дня</h2><span class="muted" id="bd-count"></span></div>
+      <div class="fc-body" id="bd-chests"></div>
+    </div>
+    <div class="bd-center">
+      <div class="bd-board">
+        <div class="bd-roof"><span>Доска заданий</span></div>
+        <div class="bd-planks"><div class="bd-notes" id="bd-notes"></div></div>
+        <div class="bd-legs"><i></i><i></i></div>
+      </div>
+    </div>
+    <div class="bd-right">
+      <div class="panel" id="bd-week"></div>
+      <div class="panel">
+        <div class="ph"><h2>Как это работает</h2></div>
+        <div class="fc-body bd-help">
+          <p>Жители замка вешают объявления. Выполняй — и снимай листок за награду.</p>
+          <p>Задания <b>обновляются каждый день</b>. Одно задание в день можно сменить.</p>
+          <p id="bd-lvl"></p>
+          <a href="castle.html#board"><button>🏰 Доска в замке</button></a>
+          <div class="bd-test dev-only"><span class="muted">Тест:</span>
+            <button data-t="win">+победа</button><button data-t="arena">+арена</button><button data-t="tower">+башня</button><button id="bd-newday">новый день</button></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
