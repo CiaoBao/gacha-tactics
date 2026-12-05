@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Проверка связи</title>
+<style>
+  body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #15121c; color: #f2eadb; font: 17px/1.5 'Segoe UI', Arial, sans-serif; }
+  .box { width: min(560px, calc(100% - 32px)); background: #221c2c; border: 1px solid #4a3d5c; border-radius: 14px; padding: 22px 24px; box-shadow: 0 8px 30px rgba(0,0,0,.4); }
+  h1 { margin: 0 0 6px; font-size: 22px; }
+  p { margin: 6px 0 14px; color: #c9bfd6; }
+  .row { display: flex; gap: 10px; align-items: baseline; padding: 8px 0; border-top: 1px solid #3a3048; }
+  .st { width: 28px; text-align: center; }
+  .ok { color: #7be08a; } .bad { color: #ff7a6b; } .wait { color: #e8c46a; }
+  .sum { margin-top: 14px; padding: 12px; border-radius: 10px; background: #2c2438; }
+  a { color: #8fc8ff; }
+</style>
+</head>
+<body>
+<div class="box">
+  <h1>Проверка связи для игры по сети</h1>
+  <p>Страница сама проверит, доступен ли наш сервер (Supabase) с твоего компьютера, и отправит результат в чат игры. Ничего нажимать не нужно.</p>
+  <div id="list"></div>
+  <div class="sum" id="sum">Проверяю…</div>
+  <p style="margin-top:14px"><a href="./">← Вернуться в игру</a></p>
+</div>
+<script>
+const SB = 'https://fzgddqjribjkqgpikjwu.supabase.co';
+const KEY = 'sb_publishable_aWcCtJVvB8QcyPB7jSL6Ug_Gdc3Mtmb';
+const NTFY = 'https://ntfy.sh/', TOPIC = 'gacha-tactics-dev-1986d58b463f';
+const checks = [
+  { name: 'Сервер (вход и аккаунты)', run: async () => { const t = performance.now(); const r = await fetch(SB + '/auth/v1/health', { headers: { apikey: KEY } }); if (!r.ok) throw new Error('ответ ' + r.status); return Math.round(performance.now() - t) + ' мс'; } },
+  { name: 'База данных', run: async () => { const t = performance.now(); const r = await fetch(SB + '/rest/v1/', { headers: { apikey: KEY } }); if (r.status >= 500 || r.status === 0) throw new Error('ответ ' + r.status); return Math.round(performance.now() - t) + ' мс'; } },
+  { name: 'Связь в реальном времени (для боя 1 на 1)', run: () => new Promise((ok, bad) => {
+      const t = performance.now();
+      const ws = new WebSocket(SB.replace('https', 'wss') + '/realtime/v1/websocket?apikey=' + KEY + '&vsn=1.0.0');
+      const to = setTimeout(() => { ws.close(); bad(new Error('нет ответа 10 с')); }, 10000);
+      ws.onopen = () => { clearTimeout(to); ws.close(); ok(Math.round(performance.now() - t) + ' мс'); };
+      ws.onerror = () => { clearTimeout(to); bad(new Error('соединение не открылось')); };
+    }) },
+];
+const list = document.getElementById('list');
+(async () => {
+  const res = [];
+  for (const c of checks) {
+    const row = document.createElement('div'); row.className = 'row';
+    row.innerHTML = `<span class="st wait">⏳</span><span>${c.name}</span><span class="wait" style="margin-left:auto">…</span>`;
+    list.appendChild(row);
+    try { const v = await c.run(); row.children[0].textContent = '✅'; row.children[0].className = 'st ok'; row.children[2].textContent = v; row.children[2].className = 'ok'; res.push(`✅ ${c.name}: ${v}`); }
+    catch (e) { row.children[0].textContent = '❌'; row.children[0].className = 'st bad'; row.children[2].textContent = e.message; row.children[2].className = 'bad'; res.push(`❌ ${c.name}: ${e.message}`); }
+  }
+  const allOk = res.every(r => r.startsWith('✅'));
+  document.getElementById('sum').innerHTML = allOk ? '<b class="ok">Всё работает!</b> Играть по сети с тобой получится.' : '<b class="bad">Что-то не открылось.</b> Результат уже отправлен в чат — разберёмся.';
+  let name = '';
+  try { name = localStorage.getItem('devchat-name') || ''; } catch {}
+  const text = `🔌 Проверка связи с сервером${name ? ' (' + name + ')' : ''}:\n` + res.join('\n') + `\n${navigator.userAgent.slice(0, 120)}`;
+  if (location.search.includes('nosend')) return;
+  try { await fetch(NTFY, { method: 'POST', body: JSON.stringify({ topic: TOPIC, message: JSON.stringify({ from: 'user', name: name || 'Проверка связи', text }) }) }); }
+  catch { document.getElementById('sum').innerHTML += '<br>Не получилось отправить результат в чат — напиши его, пожалуйста, вручную.'; }
+})();
+</script>
+</body>
+</html>
