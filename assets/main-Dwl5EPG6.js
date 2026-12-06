@@ -179,10 +179,11 @@ body[data-phase="battle"] #midline .divider .bf-glow { animation: bfBarFire 1.6s
 #field { left: 0 !important; top: 0 !important; transform: none !important; width: 1920px; height: 1080px; display: block !important;
   pointer-events: none; --ch: 182px; --cw: 132px; }
 #field .side { display: contents; }
-#field .row { position: absolute; left: 508px; margin: 0 !important; gap: 29px !important; grid-template-columns: repeat(6, 132px) !important; pointer-events: auto; }
+#field .row { position: absolute; left: 508px; margin: 0 !important; padding: 0 !important; gap: 29px !important; grid-template-columns: repeat(6, 132px) !important; pointer-events: auto; }
 #field .row::before { display: none !important; }
-#field .side.enemy .row[data-row="back"] { top: 80px; }
-#field .side.enemy .row[data-row="front"] { top: 291px; }
+/* центры выемок на картинке (замер 06.12): x 574 + 161·i; y 169, 379, 689, 899 */
+#field .side.enemy .row[data-row="back"] { top: 78px; }
+#field .side.enemy .row[data-row="front"] { top: 288px; }
 #field .side.me .row[data-row="front"] { top: 598px; }
 #field .side.me .row[data-row="back"] { top: 808px; }
 #field .slot { border-radius: 8px; }
