@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Cormorant+SC:wght@600;700&family=Philosopher:wght@400;700&family=Underdog&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Cormorant+SC:wght@600;700&family=Philosopher:wght@400;700&family=Underdog&display=swap" rel="stylesheet" />
   <style>html{background:#0b0a0f}</style>
   <title>Гача-Тактика — таверна</title>
-  <script type="module" crossorigin src="./assets/tavern-DrhNmwaM.js"></script>
+  <script type="module" crossorigin src="./assets/tavern-DUk38nmS.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-P3Pd_6ND.js">
   <link rel="modulepreload" crossorigin href="./assets/common-Byn04nZ8.js">
   <link rel="modulepreload" crossorigin href="./assets/duel-iAPrdFyt.js">
   <link rel="stylesheet" crossorigin href="./assets/common-B2FCGF_7.css">
-  <link rel="stylesheet" crossorigin href="./assets/screens-Dioi97HZ.css">
+  <link rel="stylesheet" crossorigin href="./assets/screens-DUrmmtNZ.css">
 </head>
 <body class="scr scr-tavern">
   <canvas id="tv-bg"></canvas>
@@ -31,7 +31,7 @@
       <div class="tv-scroll">
       <div class="tv-tabs-row"><div class="tv-tabs" id="tabs"></div><button id="chat-clear" class="tv-clear" hidden title="Очистить чат у себя (тест). Правый клик — вернуть">🧹</button><select id="chan" class="tv-chan" title="Канал общего зала: до 100 гостей в каждом"></select></div>
       <div class="tv-msgs" id="msgs"></div>
-      <form class="tv-say" id="say-form"><input id="say" maxlength="500" placeholder="Скажи что-нибудь гостям… (!помощь — забавы)" autocomplete="off"><button class="main tv-seal" aria-label="Сказать"></button></form>
+      <form class="tv-say" id="say-form"><button type="button" id="emo-btn" class="tv-emo-btn" aria-label="Смайлики"><img src="art/ui/emo/haha.webp" alt=""></button><div id="emo-pop" class="tv-emo-pop" hidden></div><input id="say" maxlength="500" placeholder="Скажи что-нибудь гостям… (!помощь — забавы)" autocomplete="off"><button class="main tv-seal" aria-label="Сказать"></button></form>
       </div>
     </div>
     <div class="tv-right">
@@ -41,6 +41,6 @@
         <div class="me-btns"><button id="ava-toggle" title="Показывать ли гостям твою аватарку">🖼️ Аватарка</button><button id="rename">✏️ Имя</button></div></div>
     </div>
   </div>
-  <div class="tv-card" id="card" hidden></div>
+  <div class="tv-card" id="card" hidden></div>
 </body>
 </html>
