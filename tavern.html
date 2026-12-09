@@ -7,12 +7,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Cormorant+SC:wght@600;700&family=Philosopher:wght@400;700&family=Caveat:wght@500;700&family=Bad+Script&family=Marck+Script&family=Neucha&family=Amatic+SC:wght@700&family=Kurale&family=Ruslan+Display&family=Pangolin&family=Underdog&family=Yeseva+One&family=Comforter&family=Lobster&family=PT+Serif:ital@1&display=swap" rel="stylesheet" />
   <style>html{background:#0b0a0f}</style>
   <title>Гача-Тактика — таверна</title>
-  <script type="module" crossorigin src="./assets/tavern-Buq5LXs8.js"></script>
+  <script type="module" crossorigin src="./assets/tavern-DPVnWQWW.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-P3Pd_6ND.js">
   <link rel="modulepreload" crossorigin href="./assets/common-Byn04nZ8.js">
   <link rel="modulepreload" crossorigin href="./assets/duel-iAPrdFyt.js">
   <link rel="stylesheet" crossorigin href="./assets/common-B2FCGF_7.css">
-  <link rel="stylesheet" crossorigin href="./assets/screens-BQkSspkE.css">
+  <link rel="stylesheet" crossorigin href="./assets/screens-CfxtuWOy.css">
 </head>
 <body class="scr scr-tavern">
   <canvas id="tv-bg"></canvas>
@@ -23,8 +23,9 @@
         <button id="keeper-toggle" class="kp-toggle" title="Загадки трактирщика и болтовня завсегдатаев"></button>
         <div id="quiz" class="tv-quiz"></div>
       </div>
-      <div class="panel tv-quests"><div class="ph"><h2>📜 Задания трактирщика</h2></div><div id="quests"></div>
-        <p class="muted" style="padding:0 14px 10px">Можно взять до трёх. Новые — каждый день.</p></div>
+      <div class="panel tv-quests"><div class="ph"><h2>Действия</h2></div><div id="actions" class="tv-acts"></div>
+        <p class="muted tv-acts-hint" id="acts-hint">Нажми значок — команда появится в строке чата. Где нужен гость, просто нажми на него в списке или в чате.</p>
+        <div id="quests" hidden></div></div>
     </div>
     <div class="panel tv-chat">
       <div class="tv-sign"><small>Таверна</small>Хмельной тролль<span id="net" class="net" title="Подключаюсь…"></span></div>
