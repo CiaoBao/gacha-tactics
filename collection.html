@@ -7,32 +7,45 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Cormorant+SC:wght@600;700&family=Philosopher:wght@400;700&display=swap" rel="stylesheet" />
   <style>html{background:#0b0a0f}</style>
-  <script type="module" crossorigin src="./assets/collection-nm4L6AQs.js"></script>
+  <script type="module" crossorigin src="./assets/collection-3iqnqYw8.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-P3Pd_6ND.js">
-  <link rel="modulepreload" crossorigin href="./assets/common-BOCaQimC.js">
-  <link rel="modulepreload" crossorigin href="./assets/cardview-BBdLw6Lt.js">
+  <link rel="modulepreload" crossorigin href="./assets/common-DeeIiQM9.js">
+  <link rel="modulepreload" crossorigin href="./assets/cardview-DIKhrWXJ.js">
   <link rel="stylesheet" crossorigin href="./assets/common-CKNAzrg-.css">
   <link rel="stylesheet" crossorigin href="./assets/cardview-C__38Ivp.css">
-  <link rel="stylesheet" crossorigin href="./assets/collection-DNdiqqku.css">
+  <link rel="stylesheet" crossorigin href="./assets/collection-95qLEybR.css">
 </head>
 <body>
   <div class="col-page">
-    <div class="col-top">
-      <h1>Коллекция карт</h1>
-      <div><a href="project.html" target="_blank">📜 О проекте</a></div>
-    </div>
+    <!-- Коллекция-книга (просьба Ильи 10.12.2026): сверху панель на кожаном ремне, ниже — кнопки королевств, вкладки и раскрытая книга -->
+    <header class="cb-bar">
+      <h1>Коллекция</h1>
+      <div class="cb-wallet">
+        <span class="w-item" title="Кристаллы — на них открываются колоды">💎 <b id="w-crystals"></b></span>
+        <span class="w-item" title="Золото — на улучшение карт">🪙 <b id="w-gold"></b></span>
+        <span class="w-item" title="Открыто карт">📖 <b id="w-owned"></b></span>
+      </div>
+      <div class="cb-pack">
+        <label class="cb-sel" title="Колода королевства: примерно 7 карт из 10 — существа этого королевства">Колода <select id="banners"></select></label>
+        <button id="btn-pack" class="primary">🂠 Открыть колоду · 100 💎</button>
+      </div>
+      <div class="cb-btns">
+        <button id="btn-odds" title="Шансы выпадения карт">🎲 Шансы</button>
+        <button id="btn-gloss" title="Что значат слова на картах">📖 Умения</button>
+        <button id="btn-squad" title="Какие карты идут с тобой в бой">⚔️ Мой отряд</button>
+        <button id="btn-help" title="Карты с замком ещё не открыты — они выпадают из колод. Повторные карты становятся копиями: копии и золото поднимают уровень карты, а прокачанная карта сильнее в бою. Нажми на карту, чтобы рассмотреть её и улучшить.">❔</button>
+      </div>
+      <span class="cb-pity" id="w-pity"></span>
+    </header>
 
-    <div class="wallet">
-      <div class="w-item" title="Кристаллы — на них открываются колоды">💎 <b id="w-crystals"></b></div>
-      <div class="w-item" title="Золото — на улучшение карт">🪙 <b id="w-gold"></b></div>
-      <div class="w-item" title="Открыто карт">📖 <b id="w-owned"></b></div>
-      <button id="btn-pack" class="primary">🂠 Открыть колоду · 100 💎</button>
-      <button id="btn-odds">Шансы</button>
-      <button id="btn-gloss" title="Что значат слова на картах">📖 Умения</button>
-      <button id="btn-squad" title="Какие карты идут с тобой в бой">⚔️ Мой отряд</button>
-      <span class="muted" id="w-pity"></span>
+    <nav class="cb-facs" id="facs" aria-label="Королевства"></nav>
+    <div class="cb-row">
+      <div class="cb-tabs" id="filters"></div>
+      <span class="cb-sep"></span>
+      <label class="cb-sel">Род <select id="race"></select></label>
+      <label class="cb-tog"><input type="checkbox" id="only-mine"> Только мои</label>
+      <span class="cb-count" id="cb-count"></span>
     </div>
-    <div class="col-filters" id="banners" title="Колода королевства: 7 карт из 10 — существа этого королевства"></div>
     <div class="test-row dev-only">
       <span class="muted">Для теста:</span>
       <button id="btn-test-crystals">+1000 💎</button>
@@ -41,12 +54,19 @@
       <button id="btn-reset">Сбросить коллекцию</button>
     </div>
 
-    <p class="col-note">Карты с замком ещё не открыты — они выпадают из колод. Повторные карты становятся копиями:
-      копии и золото поднимают уровень карты, а прокачанная карта сильнее в бою. Наведи мышку на карту — она наклоняется.</p>
-    <div class="col-filters" id="filters"></div>
-    <div id="sections"></div>
+    <div class="cb-wrap" id="book-wrap">
+      <div class="cb-book" id="book">
+        <div class="cb-page l" id="pg-l"></div>
+        <div class="cb-page r" id="pg-r"></div>
+        <div class="cb-num l" id="num-l"></div>
+        <div class="cb-num r" id="num-r"></div>
+        <button class="cb-turn prev" id="pg-prev" title="Предыдущий разворот (←)">‹</button>
+        <button class="cb-turn next" id="pg-next" title="Следующий разворот (→)">›</button>
+      </div>
+    </div>
   </div>
 
+  <div id="card-ov" hidden><div class="card-box" id="card-box"></div></div>
   <div id="pack-ov" hidden>
     <div class="pack-box">
       <div id="pack-title" class="pack-title"></div>
