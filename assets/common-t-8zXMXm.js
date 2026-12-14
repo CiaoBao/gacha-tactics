@@ -125,7 +125,7 @@ html body.snow-skin[data-snow-tool="ball"] #stage *, html body.snow-skin[data-sn
       <span class="scr-lvl" id="scr-lvl"></span>
       <span class="hud-id"><b class="hud-nick" id="hud-nick"></b><span class="hud-who"><b id="hud-title"></b><span class="hud-xp"><i id="hud-xp"></i></span></span></span>
     </a>
-    <nav class="hud-tabs" id="hud-tabs">${Nc.map(t=>{let[n,...r]=t.label.split(` `);return`<a href="${t.href}" class="${t.id===e?`on`:``}" data-id="${t.id}" title="${r.join(` `)}"><span class="ni">${n}</span><span class="nl">${r.join(` `)}</span></a>`}).join(``)}<i class="hud-tabframe" id="hud-tabframe"></i></nav>
+    <nav class="hud-tabs" id="hud-tabs">${Nc.map(t=>{let[n,...r]=t.label.split(` `);return`<a href="${t.href}" class="${t.id===e?`on`:``}" data-id="${t.id}" title="${r.join(` `)}"><img class="nimg" src="art/hud/ico_${t.id}.png" alt="" draggable="false" onerror="this.remove()"><span class="ni">${n}</span><span class="nl">${r.join(` `)}</span></a>`}).join(``)}<i class="hud-tabframe" id="hud-tabframe"></i></nav>
     <div class="hud-right">
       <div class="scr-wallet"><button class="scr-prov" id="nav-prov"></button><span title="Золото" id="nav-gold">🪙 ${r.gold}</span><span title="Кристаллы" id="nav-crystals">💎 ${r.crystals}</span></div>
       <a class="hud-round hud-bag" href="hero.html#bag" title="Сумка: вещи и ресурсы">🎒</a>
