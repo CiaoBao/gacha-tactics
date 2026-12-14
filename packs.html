@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Cormorant+SC:wght@600;700&family=Philosopher:wght@400;700&display=swap" rel="stylesheet" />
+  <style>html{background:#0b0a0f}</style>
+  <title>Гача-Тактика — колоды</title>
+  <script type="module" crossorigin src="./assets/packs-b6ieSj33.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-P3Pd_6ND.js">
+  <link rel="modulepreload" crossorigin href="./assets/common-CX0q5C34.js">
+  <link rel="modulepreload" crossorigin href="./assets/cardview-DHF7quQU.js">
+  <link rel="stylesheet" crossorigin href="./assets/common-CgegSJJI.css">
+  <link rel="stylesheet" crossorigin href="./assets/packs-bZzv4Va5.css">
+  <link rel="stylesheet" crossorigin href="./assets/collection-CQeVHii-.css">
+  <link rel="stylesheet" crossorigin href="./assets/screens-DK43GHUQ.css">
+</head>
+<body class="scr scr-packs">
+  <!-- Раздел «Колоды» (Илья 14.12): лавка колод — случайная за 100 💎, колода выбранного королевства за 200 💎 -->
+  <div class="pk-page">
+    <div class="pk-title"><h1>Лавка колод</h1><p>В колоде 10 наград: карты и золото. 10-я, главная карта — редкая или выше.</p></div>
+    <div class="pk-offers">
+      <section class="pk-offer" id="pk-random">
+        <div class="pk-art"><img src="art/packs/pack_random.png" alt="" draggable="false"></div>
+        <h2>Случайная колода</h2>
+        <p>Карты любых королевств, предметы и сооружения.</p>
+        <button class="pk-buy" id="buy-random"></button>
+      </section>
+      <section class="pk-offer" id="pk-kingdom">
+        <div class="pk-art"><img src="art/packs/pack_kingdom.png" alt="" draggable="false"><img class="pk-sig" id="pk-sig" alt="" draggable="false"></div>
+        <h2>Колода королевства</h2>
+        <div class="pk-facs" id="pk-facs"></div>
+        <p id="pk-fac-note"></p>
+        <button class="pk-buy" id="buy-kingdom"></button>
+      </section>
+    </div>
+    <div class="pk-foot"><span id="pk-pity"></span><button id="btn-odds" class="pk-link">🎲 Шансы выпадения</button></div>
+  </div>
+
+  <div id="pack-ov" hidden>
+    <div class="pack-box">
+      <div id="pack-title" class="pack-title"></div>
+      <div id="pack-stage"></div>
+      <button id="pack-done" class="primary" hidden>Забрать</button>
+    </div>
+  </div>
+  <div id="odds-ov" hidden>
+    <div class="dialog"><h2 id="odds-title">Шансы выпадения</h2><div id="odds-body"></div><button id="odds-close" class="primary">Понятно</button></div>
+  </div>
+  <div id="toast"></div>
+</body>
+</html>
