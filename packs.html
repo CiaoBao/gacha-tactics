@@ -4,15 +4,15 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Cormorant+SC:wght@600;700&family=Philosopher:wght@400;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800&family=Cormorant+SC:wght@600;700&family=Philosopher:wght@400;700&display=swap" rel="stylesheet" />
   <style>html{background:#0b0a0f}</style>
   <title>Гача-Тактика — наборы карт</title>
-  <script type="module" crossorigin src="./assets/packs-DR7nUqKA.js"></script>
+  <script type="module" crossorigin src="./assets/packs-gUH_squf.js"></script>
   <link rel="modulepreload" crossorigin href="./assets/rolldown-runtime-P3Pd_6ND.js">
-  <link rel="modulepreload" crossorigin href="./assets/common-BaJhPCFb.js">
-  <link rel="modulepreload" crossorigin href="./assets/cardview-C08ddhyL.js">
+  <link rel="modulepreload" crossorigin href="./assets/common-DVLzQnrX.js">
+  <link rel="modulepreload" crossorigin href="./assets/cardview-daTkiv4E.js">
   <link rel="stylesheet" crossorigin href="./assets/common-CgegSJJI.css">
-  <link rel="stylesheet" crossorigin href="./assets/packs-C4_m_Z1Z.css">
+  <link rel="stylesheet" crossorigin href="./assets/packs-C_pQQ2UZ.css">
   <link rel="stylesheet" crossorigin href="./assets/collection-CQeVHii-.css">
   <link rel="stylesheet" crossorigin href="./assets/screens-DK43GHUQ.css">
 </head>
@@ -24,14 +24,14 @@
       <section class="pk-offer" id="pk-random">
         <div class="pk-art"><img src="art/packs/pack_random.png" alt="" draggable="false"></div>
         <h2>Случайный набор</h2>
-        <p>Карты любых королевств, предметы и сооружения.</p>
+        <div class="pk-mid"><p>Карты любых королевств, предметы и сооружения.</p></div>
         <button class="pk-buy" id="buy-random"></button>
       </section>
       <section class="pk-offer" id="pk-kingdom">
         <div class="pk-art"><img src="art/packs/pack_kingdom.png" alt="" draggable="false"><img class="pk-sig" id="pk-sig" alt="" draggable="false"></div>
         <h2>Набор королевства</h2>
-        <div class="pk-facs" id="pk-facs"></div>
-        <p id="pk-fac-note"></p>
+        <div class="pk-mid"><div class="pk-facs" id="pk-facs"></div>
+        <p id="pk-fac-note"></p></div>
         <button class="pk-buy" id="buy-kingdom"></button>
       </section>
     </div>
@@ -48,6 +48,6 @@
   <div id="odds-ov" hidden>
     <div class="dialog"><h2 id="odds-title">Шансы выпадения</h2><div id="odds-body"></div><button id="odds-close" class="primary">Понятно</button></div>
   </div>
-  <div id="toast"></div>
+  <div id="toast"></div>
 </body>
 </html>
